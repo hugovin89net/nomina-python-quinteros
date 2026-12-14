@@ -27,6 +27,5 @@ py nomina.py
 
 | Colaborador | Usuario de GitHub | Mejora realizada | Commit |
 |---|---|---|---|
-| (Nombre del compañero 1) | (usuario1) | (mejora) | (enlace) |
-| (Nombre del compañero 2) | (usuario2) | (mejora) | (enlace) |
-| (Nombre del compañero 3) | (usuario3) | (mejora) | (enlace) |
+| Ricardo Campoverde | ricampoverde-cmd | Agrega calculo referencial de fondo de reserva al recibo | https://github.com/hugovin89net/nomina-python-quinteros/commit/9bd32afe72922a3a54970cc55d659a1430bfab24 |
+
