@@ -124,6 +124,12 @@ print(f"  {'TOTAL DESCUENTOS':<30} $ {total_descuentos:>10.2f}")
 print("=" * 46)
 print(f"  {'SUELDO NETO A RECIBIR':<30} $ {sueldo_neto:>10.2f}")
 print(f"  Rango salarial: {rango}")
+
+# Mejora: Cálculo referencial de fondo de reserva (8.33%)
+fondo_reserva = total_ingresos * 0.0833
+print("-" * 46)
+print(f" {'Fondo reserva (8.33 %)':<30} $ {fondo_reserva:>10.2f}")
+print("=" * 46)
 print("=" * 46)
 
 input("\nPresione Enter para salir...")
