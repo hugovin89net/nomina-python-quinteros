@@ -11,9 +11,9 @@ def finalizar(mensaje):
     sys.exit()
 
 
-print("=" * 46)
+print("-" * 46)
 print("        ROL DE PAGOS MENSUAL")
-print("=" * 46)
+print("-" * 46)
 
 # ---------- 1. INGRESO DE DATOS PERSONALES ----------
 nombre_empleado = input("Nombre del empleado: ").strip()
@@ -104,9 +104,9 @@ else:
     rango = "Alto"
 
 # ---------- 5. RECIBO DE PAGO ----------
-print("\n" + "=" * 46)
+print("\n" + "-" * 46)
 print("            RECIBO DE PAGO MENSUAL")
-print("=" * 46)
+print("-" * 46)
 print(f"Empleado : {nombre_empleado}")
 print(f"Cédula   : {cedula}")
 print(f"Cargo    : {cargo}")
