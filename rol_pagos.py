@@ -1,95 +1,104 @@
 # Actividad Integradora 1 - Programación I
 # Autor: Hugo Quinteros
 # Rol de Pagos Mensual
-import sys
-
-
-def finalizar(mensaje):
-    # Muestra un mensaje y espera Enter para que la ventana del ejecutable no se cierre
-    print(mensaje)
-    input("\nPresione Enter para salir...")
-    sys.exit()
-
 
 print("-" * 46)
 print("        ROL DE PAGOS MENSUAL")
 print("-" * 46)
 
 # ---------- 1. INGRESO DE DATOS PERSONALES ----------
-nombre_empleado = input("Nombre del empleado: ").strip()
-if nombre_empleado == "":
-    finalizar("Error: el nombre no puede estar vacío.")
+while True:
+    nombre_empleado = input("Nombre del empleado: ").strip()
+    if nombre_empleado != "":
+        break
+    print("Error: el nombre no puede estar vacío.")
 
-cedula = input("Número de cédula: ").strip()
+while True:
+    cedula = input("Número de cédula: ").strip()
+    mensaje_error = ""
 
-# ---------- 2. VALIDACIÓN DE LA CÉDULA ----------
-# Regla 1: se permite el ingreso solo de 10 caracteres y solo números.
-if len(cedula) != 10 or not cedula.isdecimal():
-    finalizar("Cédula inválida: debe tener exactamente 10 números.")
+    # Regla 1: exactamente 10 caracteres y solo números
+    if len(cedula) != 10 or not cedula.isdecimal():
+        mensaje_error = "Cédula inválida: debe tener exactamente 10 números."
+    # Regla 2: provincia entre 01 y 24, o 30 para ecuatorianos en el exterior
+    elif not (1 <= int(cedula[0:2]) <= 24 or int(cedula[0:2]) == 30):
+        mensaje_error = "Cédula inválida: el código de provincia no existe."
+    # Regla 3: el tercer dígito debe ser menor que 6
+    elif int(cedula[2]) >= 6:
+        mensaje_error = "Cédula inválida: el tercer dígito debe ser menor que 6."
+    else:
+        # Reglas 4 a 7: dígito verificador
+        coeficientes = "212121212"
+        suma = 0
+        for posicion in range(9):
+            producto = int(cedula[posicion]) * int(coeficientes[posicion])
+            if producto > 9:
+                producto = producto - 9
+            suma = suma + producto
 
-# Regla 2: se valida que el código de provincia esté entre 01 y 24, o 30 para ecuatorianos en el exterior.
-provincia = int(cedula[0:2])
-if not (1 <= provincia <= 24 or provincia == 30):
-    finalizar("Cédula inválida: el código de provincia no existe.")
+        residuo = suma % 10
+        if residuo == 0:
+            digito_verificador = 0
+        else:
+            digito_verificador = 10 - residuo
 
-# Regla 3: el tercer dígito debe ser menor que 6.
-if int(cedula[2]) >= 6:
-    finalizar("Cédula inválida: el tercer dígito debe ser menor que 6.")
+        if digito_verificador != int(cedula[9]):
+            mensaje_error = "Cédula inválida: el dígito verificador no coincide."
 
-# Reglas 4 y 5: se multiplican por los coeficientes y se suman.
-coeficientes = "212121212"
-suma = 0
-for posicion in range(9):
-    producto = int(cedula[posicion]) * int(coeficientes[posicion])
-    if producto > 9:
-        producto = producto - 9
-    suma = suma + producto
-
-# Regla 6: calculamos el dígito verificador.
-residuo = suma % 10
-if residuo == 0:
-    digito_verificador = 0
-else:
-    digito_verificador = 10 - residuo
-
-# Regla 7: comparamos con el décimo dígito.
-if digito_verificador != int(cedula[9]):
-    finalizar("Cédula inválida: el dígito verificador no coincide.")
+    if mensaje_error == "":
+        break
+    print(mensaje_error)
 
 print("Cédula válida.")
 
-cargo = input("Cargo: ").strip()
-if cargo == "":
-    finalizar("Error: el cargo no puede estar vacío.")
+while True:
+    cargo = input("Cargo: ").strip()
+    if cargo != "":
+        break
+    print("Error: el cargo no puede estar vacío.")
 
-# ---------- 3. INGRESO DE VALORES (con manejo de errores) ----------
-try:
-    sueldo_base = float(input("Sueldo base mensual (USD): "))
-    if not sueldo_base > 0:
-        finalizar("Error: el sueldo base debe ser mayor que 0.")
+# ---------- 3. INGRESO DE VALORES (se repite hasta que sean válidos) ----------
+while True:
+    try:
+        sueldo_base = float(input("Sueldo base mensual (USD): "))
+        if sueldo_base > 0:
+            break
+        print("Error: el sueldo base debe ser mayor que 0.")
+    except ValueError:
+        print("Error: escriba solo números (use punto para los decimales).")
 
-    horas_extra = int(input("Horas extra trabajadas en el mes (0 a 60): "))
-    if horas_extra < 0 or horas_extra > 60:
-        finalizar("Error: las horas extra deben estar entre 0 y 60.")
+while True:
+    try:
+        horas_extra = int(input("Horas extra trabajadas en el mes (0 a 60): "))
+        if 0 <= horas_extra <= 60:
+            break
+        print("Error: las horas extra deben estar entre 0 y 60.")
+    except ValueError:
+        print("Error: escriba un número entero.")
 
-    bono = float(input("Bono adicional (USD, puede ser 0): "))
-    if not bono >= 0:
-        finalizar("Error: el bono no puede ser negativo.")
+while True:
+    try:
+        bono = float(input("Bono adicional (USD, puede ser 0): "))
+        if bono >= 0:
+            break
+        print("Error: el bono no puede ser negativo.")
+    except ValueError:
+        print("Error: escriba solo números (use punto para los decimales).")
 
-    anticipos = float(input("Anticipos o préstamos a descontar (USD): "))
-    if not anticipos >= 0:
-        finalizar("Error: los anticipos no pueden ser negativos.")
-except ValueError:
-    finalizar("Error: ingrese solo números. Use punto para los decimales "
-              "y un número entero para las horas extra.")
 
 # ---------- 4. CÁLCULOS ----------
 valor_hora = sueldo_base / 240
 pago_horas_extra = horas_extra * valor_hora * 1.5
 total_ingresos = sueldo_base + pago_horas_extra + bono
 
-if anticipos > total_ingresos:
-    finalizar("Error: los anticipos no pueden ser mayores que el total de ingresos.")
+while True:
+    try:
+        anticipos = float(input("Anticipos o préstamos a descontar (USD): "))
+        if 0 <= anticipos <= total_ingresos:
+            break
+        print(f"Error: los anticipos deben estar entre 0 y {total_ingresos:.2f}.")
+    except ValueError:
+        print("Error: escriba solo números (use punto para los decimales).")
 
 aporte_iess = total_ingresos * 0.0945
 total_descuentos = aporte_iess + anticipos
